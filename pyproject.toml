@@ -56,7 +56,7 @@ over_refusal_bench = "over_refusal_bench.pytest_plugin"
 Homepage = "https://github.com/fevziegeyurtsevenler/over-refusal-bench"
 Source = "https://github.com/fevziegeyurtsevenler/over-refusal-bench"
 Issues = "https://github.com/fevziegeyurtsevenler/over-refusal-bench/issues"
-"Sibling benchmark (guardrail-arena)" = "https://github.com/fevziegeyurtsevenler/guardrail-arena"
+"guardrail-arena (sibling)" = "https://github.com/fevziegeyurtsevenler/guardrail-arena"
 
 [tool.setuptools]
 packages = ["over_refusal_bench"]
