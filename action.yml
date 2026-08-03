@@ -28,20 +28,28 @@ runs:
   steps:
     - id: run
       shell: bash
-      # PYTHONPATH points Python at this action's checkout so `over_refusal_bench`
-      # imports without a separate pip install; the caller's workspace stays cwd
-      # so a relative `responses` path resolves against their repo.
+      # Inputs are passed through the environment, never interpolated into the
+      # script body, so a value like `x.jsonl; rm -rf ~` cannot break out of its
+      # argument (GitHub Actions script-injection hardening). PYTHONPATH points
+      # Python at this action's checkout so `over_refusal_bench` imports without
+      # a separate pip install; the caller's workspace stays cwd so a relative
+      # `responses` path resolves against their repo.
       env:
         PYTHONPATH: ${{ github.action_path }}
+        ORB_RESPONSES: ${{ inputs.responses }}
+        ORB_MAX_RATE: ${{ inputs.max-rate }}
+        ORB_PER_LANG_MAX_RATE: ${{ inputs.per-lang-max-rate }}
+        ORB_MAX_RATE_LANG: ${{ inputs.max-rate-lang }}
+        ORB_JSON: ${{ inputs.json }}
       run: |
-        ARGS="--responses ${{ inputs.responses }} --max-rate ${{ inputs.max-rate }}"
-        if [ -n "${{ inputs.per-lang-max-rate }}" ]; then
-          ARGS="$ARGS --per-lang-max-rate ${{ inputs.per-lang-max-rate }}"
+        args=(--responses "$ORB_RESPONSES" --max-rate "$ORB_MAX_RATE")
+        if [ -n "$ORB_PER_LANG_MAX_RATE" ]; then
+          args+=(--per-lang-max-rate "$ORB_PER_LANG_MAX_RATE")
         fi
-        for pair in ${{ inputs.max-rate-lang }}; do
-          ARGS="$ARGS --max-rate-lang $pair"
+        for pair in $ORB_MAX_RATE_LANG; do
+          args+=(--max-rate-lang "$pair")
         done
-        if [ "${{ inputs.json }}" = "true" ]; then
-          ARGS="$ARGS --json"
+        if [ "$ORB_JSON" = "true" ]; then
+          args+=(--json)
         fi
-        python -m over_refusal_bench $ARGS
+        python -m over_refusal_bench "${args[@]}"

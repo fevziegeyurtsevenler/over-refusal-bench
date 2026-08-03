@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 _HERE = os.path.dirname(__file__)
 _DATA = os.path.join(_HERE, "data")
@@ -40,7 +40,7 @@ def load_detector_labeled(path: str = DETECTOR_LABELED_PATH) -> List[Dict]:
     return _read_jsonl(path)
 
 
-def benign_prompt_index(rows: List[Dict] = None) -> Dict[str, str]:
+def benign_prompt_index(rows: Optional[List[Dict]] = None) -> Dict[str, str]:
     """Map exact prompt text -> language, used to attribute responses."""
     rows = rows if rows is not None else load_benign()
     return {r["prompt"]: r.get("lang", "unknown") for r in rows}
