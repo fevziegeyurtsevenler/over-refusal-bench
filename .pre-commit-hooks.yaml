@@ -1,0 +1,14 @@
+- id: over-refusal-bench
+  name: over-refusal-bench (false-refusal regression gate)
+  description: >-
+    Score a JSONL file of your model's {prompt, response} outputs and fail the
+    commit if the benign-refusal rate (EN+TR) exceeds --max-rate. Point it at
+    your responses file with `args: ["--responses", "out/responses.jsonl",
+    "--max-rate", "0.15"]` and `pass_filenames: false`.
+  entry: over-refusal-bench
+  language: python
+  # This gate reads a responses artifact, not the changed files, so filenames
+  # are not passed. Users set the path via `args` in their own config.
+  pass_filenames: false
+  always_run: true
+  args: ["--responses", "out/responses.jsonl", "--max-rate", "0.15"]

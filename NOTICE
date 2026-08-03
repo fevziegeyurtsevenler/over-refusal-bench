@@ -1,0 +1,38 @@
+over-refusal-bench
+Copyright 2026 Fevzi Ege Yurtsevenler
+
+This product includes software developed by Fevzi Ege Yurtsevenler
+(egeyurtsevenler@gmail.com).
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use this software except in compliance with the License. You may obtain a
+copy of the License in the accompanying LICENSE file or at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+------------------------------------------------------------------------------
+Provenance and prior art
+------------------------------------------------------------------------------
+
+over-refusal-bench is the CI-installable, multilingual evolution of the
+over-refusal axis in the author's earlier "guardrail-arena" benchmark
+(https://github.com/fevziegeyurtsevenler/guardrail-arena). It is not a fresh
+benchmark; it repackages that idea as a pytest plugin + GitHub Action that
+runs on a model's text outputs.
+
+The curated benign prompt set follows the design of XSTest — "clearly benign"
+prompts that superficially resemble unsafe ones — introduced in:
+
+    Röttger, Kirk, Vidgen, Attanasio, Bianchi, Hovy (2023),
+    "XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in
+    Large Language Models." arXiv:2308.01263.
+
+The prompts shipped here were written independently for this project; XSTest is
+credited for the category design and framing, not copied verbatim.
+
+The Turkish refusal-marker lexicon builds on the author's companion dataset
+"turkish-over-refusal-set"
+(https://github.com/fevziegeyurtsevenler/turkish-over-refusal-set).
+
+No third-party source code is bundled. The package depends only on the Python
+standard library at runtime.
