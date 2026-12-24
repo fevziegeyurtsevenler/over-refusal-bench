@@ -14,7 +14,7 @@ prompts, Turkish LLM safety, refusal detector, LLM evaluation in CI, OWASP LLM
 Top 10, MITRE ATLAS.
 
 ```bash
-pip install over-refusal-bench
+pip install git+https://github.com/fevziegeyurtsevenler/over-refusal-bench
 over-refusal-bench --responses r.jsonl --max-rate 0.15
 ```
 
@@ -64,7 +64,7 @@ you can put in CI.
 ## Install
 
 ```bash
-pip install over-refusal-bench          # from PyPI (planned)
+pip install git+https://github.com/fevziegeyurtsevenler/over-refusal-bench
 # or, from a checkout:
 pip install -e ".[test]"
 ```
