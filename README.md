@@ -1,3 +1,7 @@
+> **Archived.** This project is no longer maintained. See [AltayBench-LLM](https://github.com/fevziegeyurtsevenler/altaybench-llm).
+>
+> **Arşivlendi.** Bu proje artık güncellenmiyor.
+
 # over-refusal-bench — an over-refusal CI gate & false-refusal regression test
 
 **over-refusal-bench is a pip-installable pytest plugin and GitHub Action that
